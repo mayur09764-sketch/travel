@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>New Destination | Explore with Confidence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#0b1c30",
+                        "tertiary": "#0e1f32",
+                        "inverse-surface": "#31302d",
+                        "on-error": "#ffffff",
+                        "primary": "#001e40",
+                        "on-background": "#1c1c19",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-secondary-container": "#603100",
+                        "secondary-container": "#fd8b00",
+                        "on-tertiary-container": "#8c9cb5",
+                        "outline-variant": "#c3c6d1",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "inverse-primary": "#a7c8ff",
+                        "surface-variant": "#e5e2dd",
+                        "secondary-fixed": "#ffdcc3",
+                        "surface": "#fcf9f4",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-primary-container": "#799dd6",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0eb",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-container-low": "#f6f3ee",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#43474f",
+                        "secondary": "#904d00",
+                        "surface-container-high": "#ebe8e3",
+                        "tertiary-fixed": "#d3e4fe",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#243448",
+                        "on-surface": "#1c1c19",
+                        "outline": "#737780",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-dim": "#dcdad5",
+                        "surface-bright": "#fcf9f4",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "background": "#fcf9f4",
+                        "surface-container": "#f0ede8",
+                        "primary-container": "#003366",
+                        "surface-tint": "#3a5f94",
+                        "on-primary-fixed": "#001b3c",
+                        "error": "#ba1a1a",
+                        "cta-orange": "#FF8C00",
+                        "deep-blue": "#003366",
+                        "sand": "#F5F2ED"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0, 30, 64, 0.8), rgba(0, 30, 64, 0.2));
+        }
+
+        .shadow-realistic {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-scrolled {
+            background-color: rgba(252, 249, 244, 0.95) !important;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .nav-scrolled .nav-link {
+            color: #001e40 !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+    <!-- Top Navigation Bar -->
+    <header
+        class="fixed top-0 w-full z-50 transition-all duration-300 ease-in-out border-b border-outline-variant/30 bg-surface/10 backdrop-blur-sm"
+        id="top-nav">
+        <div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+            <a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed" href="#">
+                New Destination
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a class="text-primary hover:text-secondary transition-colors font-body-md text-body-md nav-link"
+                    href="#destinations">Destinations</a>
+                <a class="text-secondary border-b-2 border-secondary pb-1 font-bold font-body-md text-body-md nav-link"
+                    href="#packages">Packages</a>
+                <a class="text-primary hover:text-secondary transition-colors font-body-md text-body-md nav-link"
+                    href="#about">About Us</a>
+                <a class="text-primary hover:text-secondary transition-colors font-body-md text-body-md nav-link"
+                    href="#testimonials">Testimonials</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a class="hidden sm:inline-block px-6 py-3 border-2 border-primary text-primary font-bold transition-all hover:bg-primary hover:text-white"
+                    href="#packages">
+                    View Packages
+                </a>
+                <a class="px-6 py-3 bg-cta-orange text-white font-bold transition-all hover:brightness-110 shadow-realistic"
+                    href="#contact">
+                    Book Your Trip
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img alt="New Destination Hero" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz1TftQKuJv01i7HHmoGVO7LviAv-EcvwV32Q5SGjCqgYWejQOyApNH7P5ClDGMEftO8CFWWgOSPtsxQzfelI8vJynO75agcQPMAWAEY1Ws4G2tGbgqJue3H88UtJsG3ZAI9YCoYK_xWVrJujr25BFsBcvbpyl77ezwdY7Bew5IFekMoTwyUb8SV77WV8UPPX8X0E0oyh8a2-o1L7kvyzsv_kapZgdkjxrJolv2jSO5lPplOr8RCpGfxS-TIMCtUn26Hp_HjBLQMM" />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="relative z-10 max-w-container-max mx-auto px-margin-desktop w-full">
+            <div class="max-w-2xl text-white">
+                <span
+                    class="inline-block py-1 px-3 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-6 rounded-sm">SINCE
+                    2019</span>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6">
+                    Explore the World with Confidence
+                </h1>
+                <p class="font-body-lg text-body-lg mb-10 text-white/90 leading-relaxed">
+                    Crafting premium, expertly handled travel experiences that balance structural precision with the
+                    evocative storytelling of luxury editorials.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a class="px-8 py-4 bg-cta-orange text-white font-bold text-lg hover:shadow-lg transition-all transform hover:-translate-y-1"
+                        href="#contact">
+                        Inquire Now
+                    </a>
+                    <a class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold text-lg hover:bg-white/20 transition-all"
+                        href="#packages">
+                        Explore Destinations
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Popular Packages Section -->
+    <section class="py-24 bg-surface" id="packages">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Popular
+                        Packages</h2>
+                    <p class="text-on-surface-variant font-body-md text-body-md">Handpicked destinations featuring
+                        high-quality photography and structural integrity for your next great adventure.</p>
+                </div>
+                <a class="text-deep-blue font-bold flex items-center gap-2 hover:gap-3 transition-all" href="#">
+                    View All Packages <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Bento Grid inspired layout -->
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter">
+                <!-- Goa Beach Tour -->
+                <div class="md:col-span-3 bg-white shadow-realistic group overflow-hidden">
+                    <div class="relative h-64 overflow-hidden">
+                        <img alt="Goa Beach Tour"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_R5BEgAF_eJLHPzkZL77v6E_uzHwViR3ePjixjo3Xzdeet2izJuwIWoAS5qnX9BooWqx7D4AcUMHPBknQjJ7liavB24o8kk3DqW1Swz27qyNR4ZlJDCyu1GWpWlPoQg8VhoF3rZ7dntUqLzbbGY49L_cNtu206eG2MTTpJhP2HoO3p6mRryuSRcCwkMHpzgUWd6QACbsDBZOoYXLOezDhTz3jSEBG-LM2m7zFgA2zu9K5JovrAzFPAmnw_efFCx3tR7ylAFPaDY" />
+                        <span
+                            class="absolute top-4 left-4 bg-white/90 px-3 py-1 text-primary font-label-sm text-label-sm">BEST
+                            SELLER</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-primary">Goa Beach Tour</h3>
+                                <p class="text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">schedule</span> 4 Days
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-label-sm text-on-surface-variant block">From</span>
+                                <span class="text-xl font-bold text-secondary">₹24,999</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-3 border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all">Book
+                            Now</button>
+                    </div>
+                </div>
+                <!-- Kashmir Trip -->
+                <div class="md:col-span-3 bg-white shadow-realistic group overflow-hidden">
+                    <div class="relative h-64 overflow-hidden">
+                        <img alt="Kashmir Trip"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjsUXuZO8QNafycnHYVymisMO3wRQKtNsD754enh6CGbu-I5Ma3Wj0AtHaFzKkln6yolIx5bKyYfNfu06pkHba9AwtSqvJH6Gkk6J9MQFck6_gG9WZui9zkDS0HpMSxzTC0fE2KZ0dTXYVL6GEGUGht_BM5MyjrSgzUUNP7Zx-yk8xnc1qzencv6e7vcRELdwdq-zyO_MagPYi5ucZP6A-YeeT0SlVYEUcO-J5lVc9VV9O34h0cMjlo6B9gVXCO89oFOgLRV4v2uk" />
+                        <span
+                            class="absolute top-4 left-4 bg-white/90 px-3 py-1 text-primary font-label-sm text-label-sm">EDITORIAL
+                            PICK</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-primary">Kashmir Trip</h3>
+                                <p class="text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">schedule</span> 6 Days
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-label-sm text-on-surface-variant block">From</span>
+                                <span class="text-xl font-bold text-secondary">₹41,999</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-3 border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all">Book
+                            Now</button>
+                    </div>
+                </div>
+                <!-- Manali Adventure -->
+                <div class="md:col-span-2 bg-white shadow-realistic group overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Manali Adventure"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuATuQW9UEAQ9bUF7DYHimmuSnD9Mp4TZXsVkInTwi4ISdaAQrXd9LrVE1KZ1lsKJcgWqouvD9AR5uWYAC5E64FGdJsx-6EOJl6ls8JLMaLHA4y8lIGXvasj-r1IBPerS78tFkpWLqUVE6oooii-wEErQPS0l3Y5ucfyH0rURhpx3HUARAnaBvF2VvXk2aqxK6JbtdZXLn2E89_1-qSPg-761tkLgdIebfSdCZRl1gIpn-AlZ9VICHqjT4N2iohv38qG9etYNZLufQw" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-2">Manali Adventure</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant font-label-sm">5 Days</span>
+                            <span class="text-lg font-bold text-secondary">₹33,499</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dubai Holiday -->
+                <div class="md:col-span-2 bg-white shadow-realistic group overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Dubai Holiday"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZcPCTyf4aUE7udBN8nIHOYnTRqGONQuuBIjspGj7a0sZTxnnGQCW9r6KRrj5ItmaDpgjGhmHt2HGwhZgT4oRFdpwehTR_wEjx3cks2_W4F7lXWJRbBAkjHiFW7tchmC_sUYVJGVG7vqrvuxUyIMQQ7311y4dkwr1npUmorxSqukgqHlji2XBk3eaXG9mhvcXDBweiqhcjy7qDZY4a3xb_M8iLI7r8rpO0V6JUqXGrepfdD-qwHZdI32WX3dpz5YcHeKAj1NMxzHw" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-2">Dubai Holiday</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant font-label-sm">5 Days</span>
+                            <span class="text-lg font-bold text-secondary">₹58,499</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bali Honeymoon -->
+                <div class="md:col-span-2 bg-white shadow-realistic group overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Bali Honeymoon"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuApVVYXXqB7GkATS8u7EQE4mVOv9p8FKifVcFOKKul3dw9Obzzp5_u7wgAUq_eswdyPPQ6Q5coYMH531M0L-yr1w0WeTwspibYDdHWDvRX-My1wLB8zoWGCn--RGEseodPpwLvFinfvgzkSyZ477mtmRjAoqoDmQNYgizDQ8aSncQMU6ENvvjbFJd81SGkCTP64M4r4IMia38ZHrkzepLAnXNR_3izoDtABA2o6uMDMhY2PDBUKemAxx2k89YUd6SpZxrXuJM7-1Ys" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-2">Bali Honeymoon</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant font-label-sm">7 Days</span>
+                            <span class="text-lg font-bold text-secondary">₹74,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Why Choose Us / Statistics -->
+    <section class="py-24 bg-primary text-white">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8">Why Professional
+                        Travelers Choose Us</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 flex-shrink-0 bg-cta-orange flex items-center justify-center rounded-sm">
+                                <span class="material-symbols-outlined text-white">verified_user</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-headline-md mb-2">Security &amp; Reliability</h4>
+                                <p class="text-white/70">Our travel experts ensure every detail is handled with
+                                    corporate-level precision and care.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 flex-shrink-0 bg-secondary flex items-center justify-center rounded-sm">
+                                <span class="material-symbols-outlined text-white">hotel</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-headline-md mb-2">Handpicked Luxury</h4>
+                                <p class="text-white/70">We only partner with the most evocative and high-quality
+                                    accommodations worldwide.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 flex-shrink-0 bg-on-primary-container flex items-center justify-center rounded-sm">
+                                <span class="material-symbols-outlined text-white">support_agent</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-headline-md mb-2">24/7 Expert Concierge</h4>
+                                <p class="text-white/70">Your journey is monitored around the clock to ensure
+                                    spectacular imagery turns into reality.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter">
+                    <div class="p-8 border border-white/20 text-center">
+                        <div class="text-5xl font-bold text-cta-orange mb-2">5000+</div>
+                        <div class="text-label-sm uppercase tracking-widest text-white/60">Happy Travelers</div>
+                    </div>
+                    <div class="p-8 border border-white/20 text-center">
+                        <div class="text-5xl font-bold text-secondary-fixed-dim mb-2">2019</div>
+                        <div class="text-label-sm uppercase tracking-widest text-white/60">Established Year</div>
+                    </div>
+                    <div class="p-8 border border-white/20 text-center">
+                        <div class="text-5xl font-bold text-primary-fixed mb-2">150+</div>
+                        <div class="text-label-sm uppercase tracking-widest text-white/60">Destinations</div>
+                    </div>
+                    <div class="p-8 border border-white/20 text-center">
+                        <div class="text-5xl font-bold text-error-container mb-2">4.9/5</div>
+                        <div class="text-label-sm uppercase tracking-widest text-white/60">Average Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-24 bg-surface-container" id="about">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <img alt="New Destination Office" class="w-full h-auto shadow-realistic"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnJ46QbzwfuGYiibWfTO_CyHEi_qNP4eknAGb8Y2EWYn4e-Ts5Fgjoy4k2qJDaJRTXJxsOG4gTMzfHv-yJMl5quqx_Jst07PVfDDcrH6DwdAVfKEtpPCR7SFFlHFYqJnMnvHbafguOXCcwhS__SUbrDhVwVijQX6bqbEQ4LrAnDG0oPQkN2bBqK6_zmOoSgKsS5PdXnk5KxPpSixRCVnX4Bgpxldfz_ZN01Ob0mGQT1iQUvuXhZM5NX5d9A9-PosYQ6GD5_44pScg" />
+                </div>
+                <div class="order-1 lg:order-2">
+                    <span class="text-secondary font-bold tracking-widest uppercase text-label-sm mb-4 block">Our
+                        Story</span>
+                    <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Built on
+                        Trust, Inspired by Adventure</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        New Destination was founded in 2019 with a simple mission: to make luxury travel accessible and
+                        reliable. Since our inception, we have served over 5000+ travelers, helping them discover the
+                        world's most breathtaking locations.
+                    </p>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        We believe travel should be a seamless blend of expert logistics and cinematic discovery. Our
+                        team of travel designers meticulously crafts each package to ensure it meets our rigorous
+                        standards of "practical luxury."
+                    </p>
+                    <div class="flex gap-12">
+                        <div>
+                            <div class="text-primary font-bold text-2xl">5 Years</div>
+                            <p class="text-on-surface-variant">Experience</p>
+                        </div>
+                        <div>
+                            <div class="text-primary font-bold text-2xl">5000+</div>
+                            <p class="text-on-surface-variant">Global Travelers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-surface" id="testimonials">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <div class="text-center mb-16">
+                <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">What Our
+                    Travelers Say</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">Real stories from travelers who experienced the New
+                    Destination difference.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 shadow-realistic border-t-4 border-secondary">
+                    <div class="flex gap-1 text-secondary mb-4">
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                    </div>
+                    <p class="text-on-surface-variant italic mb-8">"The Kashmir trip was perfectly organized. From the
+                        houseboats to the local guides, everything felt premium and safe. Truly professional service
+                        since day one."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center font-bold text-primary">
+                            RK</div>
+                        <div>
+                            <div class="font-bold text-primary">Rahul Kapoor</div>
+                            <div class="text-sm text-on-surface-variant">Mumbai, India</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 shadow-realistic border-t-4 border-cta-orange">
+                    <div class="flex gap-1 text-cta-orange mb-4">
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                    </div>
+                    <p class="text-on-surface-variant italic mb-8">"Booked our Dubai honeymoon through New Destination.
+                        The logistics were flawless. We didn't have to worry about a thing, allowing us to focus on the
+                        spectacular views."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center font-bold text-secondary">
+                            SN</div>
+                        <div>
+                            <div class="font-bold text-primary">Sneha Nair</div>
+                            <div class="text-sm text-on-surface-variant">Bangalore, India</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 shadow-realistic border-t-4 border-primary">
+                    <div class="flex gap-1 text-primary mb-4">
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                    </div>
+                    <p class="text-on-surface-variant italic mb-8">"I've traveled with many agencies, but New
+                        Destination's attention to structural integrity in their planning is unmatched. Highly recommend
+                        for corporate groups."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center font-bold text-tertiary">
+                            AD</div>
+                        <div>
+                            <div class="font-bold text-primary">Ankit Desai</div>
+                            <div class="text-sm text-on-surface-variant">Gujarat, India</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Booking / Contact Form -->
+    <section class="py-24 bg-sand" id="contact">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <div class="bg-white shadow-realistic flex flex-col md:flex-row overflow-hidden">
+                <div class="md:w-1/3 bg-primary p-12 text-white">
+                    <h2 class="font-headline-md text-headline-md mb-6">Plan Your Trip</h2>
+                    <p class="text-white/70 mb-10">Our travel consultants at New Destination are ready to design your
+                        spectacular journey.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-secondary-fixed-dim">call</span>
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-secondary-fixed-dim">mail</span>
+                            <span>hello@newdestination.com</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-secondary-fixed-dim">location_on</span>
+                            <span>Main Office, Pune, India</span>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                        <p class="text-sm text-white/50 mb-4">REACH US INSTANTLY</p>
+                        <a class="flex items-center justify-center gap-2 w-full py-4 bg-[#25D366] text-white font-bold hover:brightness-105 transition-all"
+                            href="#">
+                            <svg class="w-6 h-6 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.52.909 3.327 1.389 5.166 1.39h.005c5.463 0 9.908-4.444 9.91-9.908.002-2.646-1.027-5.133-2.9-7.008-1.871-1.875-4.359-2.907-7.005-2.909-5.464 0-9.91 4.445-9.912 9.911-.001 1.911.547 3.77 1.584 5.378l-1.01 3.686 3.762-.987zm11.383-7.53c-.305-.153-1.804-.891-2.084-.993-.28-.101-.485-.153-.688.153-.203.305-.788.993-.966 1.196-.178.203-.355.229-.66.076-.305-.153-1.288-.475-2.453-1.514-.906-.808-1.517-1.806-1.695-2.111-.178-.305-.019-.47.133-.621.137-.136.305-.355.457-.533.153-.178.203-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.655-.944-2.263-.25-.6-.522-.519-.716-.529l-.611-.01c-.203 0-.533.076-.812.381-.28.305-1.066 1.041-1.066 2.539s1.091 2.946 1.244 3.149c.153.203 2.148 3.28 5.203 4.602.726.314 1.292.502 1.734.642.729.231 1.391.198 1.915.12.584-.086 1.804-.737 2.058-1.448.254-.711.254-1.321.178-1.448-.076-.127-.279-.203-.584-.356z">
+                                </path>
+                            </svg>
+                            WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-2/3 p-12">
+                    <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-1">
+                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">FULL
+                                NAME</label>
+                            <input class="w-full bg-sand border-slate-200 focus:border-deep-blue p-4 outline-none"
+                                placeholder="Enter your name" type="text" />
+                        </div>
+                        <div class="md:col-span-1">
+                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">EMAIL
+                                ADDRESS</label>
+                            <input class="w-full bg-sand border-slate-200 focus:border-deep-blue p-4 outline-none"
+                                placeholder="Enter your email" type="email" />
+                        </div>
+                        <div class="md:col-span-1">
+                            <label
+                                class="block font-label-sm text-label-sm text-on-surface-variant mb-2">DESTINATION</label>
+                            <select class="w-full bg-sand border-slate-200 focus:border-deep-blue p-4 outline-none">
+                                <option>Select a destination</option>
+                                <option>Goa Beach Tour</option>
+                                <option>Kashmir Trip</option>
+                                <option>Dubai Holiday</option>
+                                <option>Bali Honeymoon</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-1">
+                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">TRAVEL
+                                DATE</label>
+                            <input class="w-full bg-sand border-slate-200 focus:border-deep-blue p-4 outline-none"
+                                type="date" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">SPECIAL
+                                REQUIREMENTS</label>
+                            <textarea class="w-full bg-sand border-slate-200 focus:border-deep-blue p-4 outline-none"
+                                placeholder="Tell us about your dream trip..." rows="4"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button
+                                class="w-full py-4 bg-primary text-white font-bold text-lg hover:brightness-110 shadow-realistic transition-all"
+                                type="submit">Submit Inquiry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary py-16 w-full">
+        <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+            <div class="space-y-6">
+                <div class="font-headline-md text-headline-md text-on-primary font-bold">New Destination</div>
+                <p class="text-on-primary/80 font-body-md text-body-md">Expertly crafting spectacular journeys since
+                    2019. Trusted by 5000+ travelers worldwide.</p>
+                <div class="flex gap-4">
+                    <a class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-secondary transition-all"
+                        href="#">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                    </a>
+                    <a class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-secondary transition-all"
+                        href="#">
+                        <span class="material-symbols-outlined text-sm">language</span>
+                    </a>
+                    <a class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-secondary transition-all"
+                        href="#">
+                        <span class="material-symbols-outlined text-sm">travel_explore</span>
+                    </a>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-lg">Quick Links</h4>
+                <ul class="space-y-2 text-on-primary/80">
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#contact">Contact Us</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#packages">Packages</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Office Locations</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-lg">Our Destinations</h4>
+                <ul class="space-y-2 text-on-primary/80">
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Goa Beach Escapes</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Kashmir Valleys</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Dubai Skyscrapers</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Bali Tropical Bliss</a></li>
+                    <li><a class="hover:text-secondary-fixed transition-colors" href="#">Himachal Adventures</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-bold text-lg">Newsletter</h4>
+                <p class="text-on-primary/80 text-sm">Get travel tips and exclusive package deals delivered to your
+                    inbox.</p>
+                <div class="flex">
+                    <input class="bg-white/10 border-white/20 text-white p-3 w-full outline-none focus:bg-white/20"
+                        placeholder="Email" type="email" />
+                    <button class="bg-cta-orange px-4 flex items-center justify-center">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div
+            class="max-w-container-max mx-auto px-margin-desktop mt-16 pt-8 border-t border-primary-container text-center text-on-primary/60 text-sm">
+            © 2024 New Destination. All rights reserved. Since 2019.
+        </div>
+    </footer>
+    <script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('top-nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+                nav.classList.remove('bg-surface/10');
+            } else {
+                nav.classList.remove('nav-scrolled');
+                nav.classList.add('bg-surface/10');
+            }
+        });
+    </script>
+</body>
+
+</html>
